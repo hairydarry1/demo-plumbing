@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="Illustration of copper-and-blue pipework with fittings"><title>Pipework illustration</title>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 150H170V60H330V150H490V60H630" stroke="#12274a" stroke-width="22"/>
+<path d="M10 150H170V60H330V150H490V60H630" stroke="#2c6e8f" stroke-width="12"/>
+<path d="M10 150H170V60H330V150H490V60H630" stroke="#fff" stroke-opacity=".35" stroke-width="3" transform="translate(0 -3)"/></g>
+<g fill="#f5b50a" stroke="#12274a" stroke-width="4"><rect x="150" y="130" width="40" height="40" rx="5"/><rect x="310" y="40" width="40" height="40" rx="5"/><rect x="470" y="130" width="40" height="40" rx="5"/></g>
+<g fill="#12274a"><circle cx="170" cy="150" r="5"/><circle cx="330" cy="60" r="5"/><circle cx="490" cy="150" r="5"/></g>
+<g transform="translate(70 150)"><circle r="16" fill="#fff" stroke="#12274a" stroke-width="4"/><path d="M0 0l8-8" stroke="#12274a" stroke-width="3"/></g></svg>
