@@ -16,10 +16,10 @@ p{margin:0 0 1em;max-width:62ch}
 a{color:var(--pipe);text-underline-offset:.15em}
 a:hover{color:var(--navy)}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 5px var(--navy)}
-.wrap{width:min(100% - 2.5rem,var(--wrap));margin-inline:auto}
+.wrap{width:min(100% - 2.35rem,var(--wrap));margin-inline:auto}
 .skip{position:absolute;left:-999px;top:.5rem;background:var(--yellow);color:var(--navy);padding:.6rem 1rem;font-weight:700;z-index:99}
 .skip:focus{left:.5rem}
-.demo-bar{background:var(--navy);color:#dbe5f2;font-size:.875rem;padding:.45rem 0;text-align:center}
+.demo-bar{background:var(--mist);color:var(--ink);font-size:.82rem;padding:.4rem 0;text-align:center;border-bottom:1px solid var(--line)}
 .demo-bar p{margin:0 auto;max-width:none}
 /* header */
 .site-header{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:3px solid var(--navy)}
@@ -41,15 +41,35 @@ a:hover{color:var(--navy)}
 .btn-o{background:transparent;color:var(--navy)}.btn-o:hover{background:var(--navy);color:var(--white)}
 .btn-row{display:flex;flex-wrap:wrap;gap:.75rem}
 /* hero */
-.hero{background:var(--mist);padding:2.5rem 0 3rem;border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;gap:2rem}
-.hero p.lead{font-size:1.2rem;max-width:34rem}
-.jobcard{background:var(--white);border:3px solid var(--navy);border-radius:var(--r);padding:1.4rem;box-shadow:.4rem .4rem 0 var(--yellow)}
-.jobcard h2{font-size:1.3rem;margin-bottom:.4rem}
-.jobcard .tel{font:800 clamp(1.5rem,7vw,2rem)/1.1 var(--head);color:var(--navy);text-decoration:none;display:block;margin:.3rem 0 .8rem}
-.jobcard dl{margin:0 0 1rem;display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;font-size:.97rem}
-.jobcard dt{font-weight:700}.jobcard dd{margin:0}
-.pipes{margin-top:1.5rem}
+.hero{background:var(--mist);padding:2rem 0 2.5rem;border-bottom:1px solid var(--line);position:relative}
+.hero .wrap{display:grid;gap:1.25rem}
+.hero h1{font-size:clamp(2rem,8vw,3.75rem);font-weight:800;margin:0 0 .4rem;line-height:1.1}
+.hero .headline-sub{font-size:.875rem;color:var(--pipe);margin:0 0 1rem;display:block}
+.hero p.lead{font-size:1.2rem;max-width:38rem;color:var(--ink);margin:0;line-height:1.5}
+.jobcard{background:var(--white);border:3px solid var(--navy);border-radius:var(--r);padding:1.25rem;box-shadow:.35rem .35rem 0 var(--yellow)}
+.jobcard h2{font-size:1.3rem;margin-bottom:.3rem}
+.jobcard .tel{font:800 clamp(1.5rem,7vw,2rem)/1.1 var(--head);color:var(--navy);text-decoration:none;display:block;margin:.2rem 0 .6rem}
+.jobcard dl{margin:0 0 .85rem;display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;font-size:.97rem}
+.jobcard dt{font-weight:700}.jobcard dd{margin:0;color:var(--ink)}
+
+/* Desktop: two-column layout, text left, jobcard right */
+@media(min-width:48rem){
+  .hero{padding:3.5rem 0 4rem}
+  .hero .wrap{grid-template-columns:1fr minmax(auto, 20rem);align-items:start;gap:2.5rem}
+  .hero h1{font-size:clamp(2rem,8vw,3.75rem);margin:0 0 .5rem}
+  .hero .headline-sub{font-size:1rem;margin:0 0 1.5rem}
+  .hero p.lead{font-size:1.125rem}
+  .hero .wrap > div:first-child{grid-column:1;grid-row:1}
+  .hero .jobcard{grid-column:2;grid-row:1;margin-top:12rem;align-self:start}
+}
+
+/* Mobile: stacks naturally */
+@media(max-width:47.9375rem){
+  .hero .wrap{grid-template-columns:1fr;gap:1.25rem}
+  .jobcard{order:unset;margin-top:0}
+  .hero .btn-row{gap:.5rem}
+  .hero .btn{padding:.6rem 1.1rem;min-height:2.75rem}
+}
 /* sections */
 .sec{padding:3rem 0}.sec.alt{background:var(--mist)}
 .sec-head{margin-bottom:1.75rem}
@@ -93,8 +113,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:1
 .fine{border-top:1px solid #3a475c;margin-top:1.5rem;padding-top:1rem;font-size:.85rem}
 .fine p{max-width:none;margin:0 0 .4em}
 /* sticky mobile call bar */
-.callbar{position:sticky;bottom:0;z-index:15;background:var(--yellow);border-top:3px solid var(--navy)}
+.callbar{position:sticky;bottom:0;z-index:15;background:var(--yellow);border-top:3px solid var(--navy);padding-bottom:env(safe-area-inset-bottom,0)}
 .callbar a{display:flex;justify-content:center;align-items:center;min-height:3.25rem;font:800 1.1rem var(--head);color:var(--navy);text-decoration:none}
+
+/* Hero bottom spacing on mobile to account for sticky callbar */
+@media(max-width:47.9375rem){
+  .hero{padding-bottom:calc(2.5rem + 3.25rem)}
+}
 @media(min-width:48rem){
  body{font-size:1.125rem}
  .nav-btn{display:none}
@@ -117,3 +142,30 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:1
 .card-link{display:block;text-decoration:none;color:inherit}.card-link:hover{background:var(--mist)}
 .full{width:100%}.mt{margin-top:1.5rem}.mid{align-items:center}.bigtel{font:800 1.5rem var(--head)}
 .btn-o.inv{color:var(--white);border-color:var(--white)}.btn-o.inv:hover{background:var(--white);color:var(--navy)}
+
+/* Example/template callout boxes (About, Areas) */
+.example{background:var(--mist);border-left:4px solid var(--pipe);padding:1rem 1.25rem;margin:1rem 0;border-radius:0 var(--r) var(--r) 0}
+.example p{margin:0 0 .5em;max-width:none}
+.example p:last-child{margin:0}
+.example strong{color:var(--navy)}
+
+/* Contact page - prominent telephone */
+.contact-tel{background:var(--navy);color:var(--white);padding:1.5rem 1.25rem;border-radius:var(--r);margin-bottom:1rem;text-align:center}
+.contact-tel h2{color:var(--white);margin-bottom:.5rem;font-size:clamp(1.5rem,5vw,2rem)}
+.contact-tel .tel{font:800 clamp(1.75rem,7vw,2.25rem)/1.1 var(--head);color:var(--yellow);text-decoration:none;display:block}
+.contact-tel p{color:#dbe5f2;margin:.25rem 0 0}
+.contact-tel .btn{margin-top:.75rem}
+
+/* Reusable Service Cards & Category Layout */
+.services-intro{max-width:600px;margin:0 auto 2rem;text-align:center}
+.services-intro-photo{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--mist);margin:0 auto 1.5rem;border-radius:var(--r);display:block}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:1rem}
+.service-card{background:var(--white);border:3px solid var(--navy);border-radius:var(--r);padding:1.5rem;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.service-card:hover{background:var(--mist)}
+.service-card .card-img{height:180px;background:var(--mist);margin:-1.5rem -1.5rem 1.5rem;border-radius:calc(var(--r) * 2) calc(var(--r) * 2) 0 0;overflow:hidden}
+.service-card .card-img img{width:100%;height:100%;object-fit:cover}
+.service-card .card-content{padding:0 0 .5rem;display:flex;flex-direction:column;flex-grow:1}
+.service-card h3{margin:0 0 .5rem}
+.service-card p{margin:0 0 1rem;font-size:.9rem;flex-grow:1}
+.service-card .card-arrow{color:var(--navy);font-weight:700;text-decoration:none}
+
